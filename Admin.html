@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private Admin · NewYear Wishes 2027</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#0b0c12;color:#f5f0e7;font-family:system-ui,sans-serif}
+main{max-width:900px;margin:40px auto}.panel{padding:24px;border:1px solid #8d6a3d;border-radius:18px;background:#ffffff09}
+h1{font:36px Georgia,serif;color:#f2d18b}.muted{color:#aaa}.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:180px;padding:13px;background:#11131b;border:1px solid #65543b;border-radius:9px;color:white}
+button{padding:12px 16px;border:0;border-radius:9px;background:#e9c77f;color:#21180b;font-weight:700;cursor:pointer}
+button.danger{background:#6c3434;color:white}button:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse;margin-top:20px}td,th{text-align:left;padding:12px;border-bottom:1px solid #ffffff18}th{color:#e9c77f;font-size:12px}
+#dashboard{display:none}.msg{margin-top:12px;color:#e7c982}.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){td,th{padding:8px;font-size:13px}}
+</style></head><body><main>
+<h1>Private Admin Dashboard</h1><p class="muted">NewYear Wishes 2027 · Authorized access only</p>
+<section class="panel" id="loginPanel"><h2>Sign in</h2><p class="muted">Use the admin account created privately in Supabase Authentication.</p>
+<form id="loginForm"><div class="row"><input id="email" type="email" placeholder="Admin email" required><input id="password" type="password" placeholder="Password" required></div><button type="submit" style="margin-top:12px">Sign in</button></form><div class="msg" id="loginMsg"></div></section>
+<section class="panel" id="dashboard"><div class="row" style="align-items:center;justify-content:space-between"><div><h2>Visitor names</h2><div class="muted" id="count">0 submissions</div></div><div class="actions"><button id="refresh">Refresh</button><button id="export">Export CSV</button><button id="logout">Sign out</button></div></div>
+<div class="msg" id="dashMsg"></div><div style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Submitted</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main><script>
+/* Use the same project URL and anon/public key as index.html.
+   Admin access is protected by Supabase Auth + database RLS. */
+const SUPABASE_URL="https://zvqpfbyijqohciyecjmg.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_OGgz32Ljd4cj0D4YZCpitQ_Y6s-4bWg";
+const configured=!SUPABASE_URL.startsWith("YOUR_")&&!SUPABASE_ANON_KEY.startsWith("YOUR_");
+const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const loginPanel=document.getElementById("loginPanel"), dashboard=document.getElementById("dashboard");
+const loginMsg=document.getElementById("loginMsg"), dashMsg=document.getElementById("dashMsg");
+if(!configured)loginMsg.textContent="Setup needed: add your Supabase URL and anon key to this file.";
+function showUser(user){const yes=!!user;loginPanel.style.display=yes?"none":"block";dashboard.style.display=yes?"block":"none";if(yes)loadRows();}
+async function checkSession(){if(!db)return;const {data}=await db.auth.getSession();showUser(data.session?.user||null);}
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;loginMsg.textContent="Signing in…";const {data,error}=await db.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});loginMsg.textContent=error?error.message:"";if(!error)showUser(data.user);});
+document.getElementById("logout").onclick=async()=>{await db.auth.signOut();showUser(null);};
+async function loadRows(){dashMsg.textContent="Loading…";const {data,error}=await db.from("visitor_names").select("id,name,created_at").order("created_at",{ascending:false});if(error){dashMsg.textContent="Could not load names: "+error.message;return;}dashMsg.textContent="";document.getElementById("count").textContent=`${data.length} submission${data.length===1?"":"s"}`;const body=document.getElementById("rows");body.replaceChildren();data.forEach(item=>{const tr=document.createElement("tr"),name=document.createElement("td"),date=document.createElement("td"),action=document.createElement("td"),btn=document.createElement("button");name.textContent=item.name;date.textContent=new Date(item.created_at).toLocaleString();btn.textContent="Delete";btn.className="danger";btn.onclick=()=>removeRow(item.id);action.append(btn);tr.append(name,date,action);body.append(tr);});window.exportRows=data;}
+async function removeRow(id){if(!confirm("Delete this visitor name?"))return;const {error}=await db.from("visitor_names").delete().eq("id",id);dashMsg.textContent=error?error.message:"Record deleted.";if(!error)loadRows();}
+document.getElementById("refresh").onclick=loadRows;
+document.getElementById("export").onclick=()=>{const data=window.exportRows||[];const csv=["Name,Submitted",...data.map(r=>'"'+String(r.name).replace(/"/g,'""')+'","'+new Date(r.created_at).toISOString()+'"')].join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="newyear-visitor-names.csv";a.click();URL.revokeObjectURL(a.href);};
+checkSession();
+</script></body></html>

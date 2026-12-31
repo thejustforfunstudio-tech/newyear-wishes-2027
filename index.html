@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Unlock your personalized New Year Wishes 2027 celebration.">
+<link rel="manifest" href="/manifest.json">
+<title>NewYear Wishes 2027</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #080808;
+  color: #fff;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.panel {
+  width: 100%;
+  max-width: 470px;
+  text-align: center;
+  padding: 35px 24px;
+  border: 1px solid #9b792e;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#17130b,#080808 65%);
+  box-shadow: 0 0 35px #c49b3630;
+}
+
+.eyebrow {
+  color: #d9b45b;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.gold {
+  color: #e8c66d;
+  text-shadow: 0 0 18px #d5a83c70;
+}
+
+h1 {
+  font-size: clamp(34px, 9vw, 48px);
+  line-height: 1.2;
+}
+
+.gift {
+  font-size: 85px;
+  margin: 22px 0;
+  animation: float 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px #e7b94b);
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-13px) rotate(3deg); }
+}
+
+.subtitle {
+  color: #d5c9a9;
+  line-height: 1.7;
+  margin: 18px 0;
+  font-size: 16px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 16px;
+  margin: 13px 0;
+  border: 1px solid #b48b38;
+  border-radius: 12px;
+  background: #171717;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  text-align: center;
+}
+
+input:focus {
+  box-shadow: 0 0 15px #d5a83c60;
+}
+
+.consent {
+  color: #bdb39b;
+  font: 13px Arial, sans-serif;
+  text-align: left;
+  line-height: 1.5;
+  margin: 12px 0 18px;
+}
+
+.consent input {
+  margin-right: 7px;
+  accent-color: #d5ac50;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 16px 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#8c6721,#f3d47c,#9a742b);
+  color: #160f04;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #c49b3650;
+  transition: transform .2s;
+}
+
+.main-btn:active {
+  transform: scale(.97);
+}
+
+#status {
+  color: #e8c66d;
+  font: 13px Arial, sans-serif;
+  margin-top: 16px;
+  min-height: 18px;
+}
+
+#result {
+  display: none;
+  animation: reveal 1.2s ease;
+}
+
+#result.show {
+  display: block;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(35px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.big-year {
+  font-size: clamp(65px, 17vw, 100px);
+  font-weight: bold;
+  line-height: 1.1;
+  background: linear-gradient(#fff1ad,#d6a638,#fff0ad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 16px #d5a83c80);
+  margin: 14px 0;
+}
+
+.greeting {
+  color: #f3d77f;
+  font-size: clamp(25px, 7vw, 34px);
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.quote {
+  color: #e7dfca;
+  line-height: 1.8;
+  font-size: 17px;
+  margin: 22px 0;
+  font-style: italic;
+}
+
+.divider {
+  width: 65%;
+  height: 1px;
+  margin: 22px auto;
+  background: linear-gradient(90deg,transparent,#d9b45b,transparent);
+}
+
+.share-btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d9b45b;
+  border-radius: 12px;
+  color: #f4d985;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.again {
+  color: #b9ad91;
+  background: none;
+  border: none;
+  margin-top: 22px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+footer {
+  color: #80775f;
+  text-align: center;
+  padding: 20px;
+  font: 12px Arial, sans-serif;
+  position: relative;
+  z-index: 6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<main class="screen">
+  <section class="panel">
+
+    <div id="welcome">
+      <p class="eyebrow">A SPECIAL CELEBRATION</p>
+
+      <h1 class="gold">Something Magical<br>Awaits You</h1>
+
+      <div class="gift">🎁</div>
+
+      <p class="subtitle">
+        A little surprise. A beautiful new beginning.
+        Your personal New Year celebration is waiting.
+      </p>
+
+      <form id="wishForm">
+        <input
+          type="text"
+          id="visitorName"
+          placeholder="Enter your name..."
+          maxlength="40"
+          autocomplete="given-name"
+          required
+        >
+
+        <label class="consent">
+          <input type="checkbox" id="privacyConsent" required>
+          I agree that my name may be saved to the website's visitor list
+          to manage this greeting experience.
+        </label>
+
+        <button class="main-btn" type="submit">
+          ✨ UNLOCK YOUR 2027 SURPRISE ✨
+        </button>
+      </form>
+
+      <p id="status" role="status"></p>
+    </div>
+
+    <div id="result">
+
+      <p class="eyebrow">YOUR NEW BEGINNING STARTS NOW</p>
+
+      <div class="big-year">2027</div>
+
+      <div class="gift">🎆</div>
+
+      <h2 class="greeting" id="greetingName">
+        Happy New Year!
+      </h2>
+
+      <div class="divider"></div>
+
+      <p class="quote" id="quote"></p>
+
+      <p class="subtitle">
+        May this year bring fresh hope, wonderful opportunities,
+        meaningful moments and countless reasons to smile.
+      </p>
+
+      <button class="main-btn" id="shareBtn" type="button">
+        💛 SHARE YOUR WISH ON WHATSAPP
+      </button>
+
+      <button class="again" id="againBtn" type="button">
+        Create another greeting
+      </button>
+
+      <p id="saveStatus" role="status"></p>
+
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  © 2027 | Website created by Sahanawaj
+</footer>
+
+<script>
+
+// ==================================
+// 1. SUPABASE CONFIGURATION
+// ==================================
+
+const SUPABASE_URL = "https://zvqpfbyijqohciyecjmg.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_OGgz32Ljd4cj0D4YZCpitQ_Y6s-4bWg";
+
+let db = null;
+
+try {
+  if (
+    window.supabase &&
+    SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("YOUR_EXISTING") &&
+    !SUPABASE_ANON_KEY.includes("YOUR_EXISTING")
+  ) {
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+  }
+} catch (error) {
+  console.error("Supabase connection error:", error);
+}
+
+// ==================================
+// 2. NEW YEAR QUOTES
+// ==================================
+
+const quotes = [
+  "May 2027 bring you fresh courage, kind people, and beautiful reasons to smile.",
+  "May every new day lead you closer to the dreams you hold dear.",
+  "Here's to bright beginnings, unexpected joys, and memories worth keeping.",
+  "May your year be rich in peace, full of laughter, and guided by hope.",
+  "May you find new paths, discover your strengths, and make this year your own.",
+  "May little moments become treasured memories and big dreams find their wings.",
+  "Step into 2027 with hope in your heart and possibility on every horizon.",
+  "May happiness find you often, and may kindness follow wherever you go.",
+  "May your new year sparkle with possibilities and shine with success.",
+  "A new year, a fresh chapter, and endless opportunities to make beautiful memories."
+];
+
+let chosenQuote = "";
+let currentName = "";
+
+// ==================================
+// 3. PAGE ELEMENTS
+// ==================================
+
+const form = document.getElementById("wishForm");
+const welcome = document.getElementById("welcome");
+const result = document.getElementById("result");
+const statusEl = document.getElementById("status");
+const saveStatus = document.getElementById("saveStatus");
+
+// ==================================
+// 4. FIREWORKS EFFECT
+// ==================================
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworksActive = false;
+
+function resizeCanvas() {
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = window.innerWidth * ratio;
+  canvas.height = window.innerHeight * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function burst(x, y) {
+  for (let i = 0; i < 65; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1.2;
+
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 70,
+      maxLife: 70,
+      size: Math.random() * 2.5 + 1,
+      color: Math.random() > 0.5 ? "#f5d477" : "#ffffff"
+    });
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  if (fireworksActive && Math.random() < 0.045) {
+    burst(
+      Math.random() * window.innerWidth,
+      Math.random() * window.innerHeight * 0.65
+    );
+  }
+
+  particles = particles.filter(p => p.life > 0);
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.035;
+    p.life--;
+
+    ctx.globalAlpha = p.life / p.maxLife;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateFireworks);
+}
+
+animateFireworks();
+
+// ==================================
+// 5. SUBMIT NAME AND REVEAL
+// ==================================
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const name = document
+    .getElementById("visitorName")
+    .value
+    .trim()
+    .replace(/\s+/g, " ");
+
+  if (!name) {
+    statusEl.textContent = "Please enter your name.";
+    return;
+  }
+
+  if (!document.getElementById("privacyConsent").checked) {
+    statusEl.textContent = "Please agree to the visitor-name notice.";
+    return;
+  }
+
+  currentName = name;
+
+  chosenQuote = quotes[
+    Math.floor(Math.random() * quotes.length)
+  ];
+
+  document.getElementById("greetingName").textContent =
+    "Happy New Year, " + currentName + "!";
+
+  document.getElementById("quote").textContent =
+    "“" + chosenQuote + "”";
+
+  welcome.classList.add("hidden");
+  result.classList.add("show");
+
+  fireworksActive = true;
+
+  burst(window.innerWidth / 2, window.innerHeight / 3);
+
+  saveStatus.textContent = "Preparing your celebration...";
+
+  // Save the visitor name in Supabase.
+
+  if (db) {
+    try {
+      const { error } = await db
+        .from("visitor_names")
+        .insert({ name: currentName });
+
+      if (error) {
+        console.error("Database error:", error);
+        saveStatus.textContent =
+          "Your greeting is ready. Name saving was unavailable.";
+      } else {
+        saveStatus.textContent =
+          "Your greeting is ready. Thank you for visiting!";
+      }
+
+    } catch (error) {
+      console.error(error);
+      saveStatus.textContent =
+        "Your greeting is ready. Name saving is temporarily unavailable.";
+    }
+
+  } else {
+    saveStatus.textContent =
+      "Your greeting is ready. Visitor saving is not configured yet.";
+  }
+
+});
+
+// ==================================
+// 6. WHATSAPP SHARING
+// ==================================
+
+document.getElementById("shareBtn")
+.addEventListener("click", function() {
+
+  const message =
+    "🎆 Happy New Year 2027! 🎆\n\n" +
+    "Happy New Year, " + currentName + "!\n\n" +
+    "“" + chosenQuote + "”\n\n" +
+    "May 2027 bring happiness, peace and success!\n\n" +
+    "NewYear Wishes 2027";
+
+  const whatsappURL =
+    "https://wa.me/?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+
+});
+
+// ==================================
+// 7. CREATE ANOTHER GREETING
+// ==================================
+
+document.getElementById("againBtn")
+.addEventListener("click", function() {
+
+  result.classList.remove("show");
+  welcome.classList.remove("hidden");
+
+  document.getElementById("visitorName").value = "";
+  document.getElementById("privacyConsent").checked = false;
+
+  statusEl.textContent = "";
+  saveStatus.textContent = "";
+
+  fireworksActive = false;
+  particles = [];
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+});
+
+// ==================================
+// 8. SERVICE WORKER
+// ==================================
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("/sw.js")
+      .catch(error => console.log("Service worker:", error));
+  });
+}
+
+</script>
+
+</body>
+</html>
