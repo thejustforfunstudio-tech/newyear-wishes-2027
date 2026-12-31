@@ -229,6 +229,94 @@ footer {
 .hidden {
   display: none !important;
 }
+  
+/* =================================
+   DESI ROAST MEME ZONE 2027
+================================= */
+
+.meme-zone {
+  display: none;
+  margin-top: 30px;
+  padding: 20px 14px;
+  border: 1px solid #b48b38;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #211909, #090909);
+}
+
+.meme-zone h2 {
+  color: #e8c66d;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.meme-zone p {
+  color: #d5c9a9;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.meme-category {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.meme-category button,
+.meme-action {
+  padding: 12px 5px;
+  border: 1px solid #b48b38;
+  border-radius: 10px;
+  color: #f3d77f;
+  background: #17130b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.meme-category button.active {
+  background: linear-gradient(110deg,#8c6721,#f3d47c);
+  color: #160f04;
+}
+
+.meme-card {
+  background: linear-gradient(145deg,#30220d,#090909);
+  border: 2px solid #d5ac50;
+  border-radius: 15px;
+  padding: 28px 16px;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 18px 0;
+  box-shadow: 0 0 20px #c49b3630;
+}
+
+.meme-emoji {
+  font-size: 65px;
+}
+
+.meme-caption {
+  color: #ffe6a0;
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.meme-action {
+  width: 100%;
+  margin-top: 9px;
+  font-size: 15px;
+}
+
+.meme-count {
+  color: #d9b45b;
+  font: 13px Arial, sans-serif;
+  margin-top: 12px;
+}
+
 
 </style>
 </head>
@@ -304,6 +392,46 @@ footer {
       <button class="again" id="againBtn" type="button">
         Create another greeting
       </button>
+      
+<!-- DESI ROAST MEME ZONE 2027 -->
+
+<section class="meme-zone" id="memeZone">
+
+  <p class="eyebrow">THE FUN SIDE OF 2027</p>
+
+  <h2>😂 Desi Roast Meme Zone</h2>
+
+  <p>Choose your meme category and get ready to laugh!</p>
+
+  <div class="meme-category">
+    <button type="button" data-category="male">👦 Male</button>
+    <button type="button" data-category="female">👧 Female</button>
+    <button type="button" data-category="everyone">😂 Everyone</button>
+  </div>
+
+  <div class="meme-card" id="memeCard">
+    <div class="meme-emoji" id="memeEmoji">🎬</div>
+    <div class="meme-caption" id="memeCaption">
+      Your next roast is waiting!
+    </div>
+  </div>
+
+  <p class="meme-count" id="memeCount">
+    Choose a category to begin.
+  </p>
+
+  <button class="meme-action" id="nextMemeBtn" type="button">
+    🎲 NEXT MEME
+  </button>
+
+  <button class="meme-action" id="shareMemeBtn" type="button">
+    📸 SHARE MEME
+  </button>
+
+</section>
+
+<!-- END DESI ROAST MEME ZONE -->
+
 
       <p id="saveStatus" role="status"></p>
 
@@ -482,7 +610,7 @@ form.addEventListener("submit", async function(event) {
 
   welcome.classList.add("hidden");
   result.classList.add("show");
-
+memeZone.style.display = "block";
   fireworksActive = true;
 
   burst(window.innerWidth / 2, window.innerHeight / 3);
@@ -548,6 +676,7 @@ document.getElementById("againBtn")
 .addEventListener("click", function() {
 
   result.classList.remove("show");
+  memeZone.style.display = "none";
   welcome.classList.remove("hidden");
 
   document.getElementById("visitorName").value = "";
@@ -565,6 +694,325 @@ document.getElementById("againBtn")
   });
 
 });
+  
+// ==================================
+// 8. DESI ROAST MEME COLLECTION
+// ==================================
+
+const memeData = {
+  male: [
+    ["😂","New Year resolution: kal se serious ho jaunga. Kal bhi pichhle saal wala kal tha!"],
+    ["😎","Attitude full Bollywood hero, pocket mein sirf bus fare."],
+    ["🤡","Dost: Bhai plan kya hai? Main: Pehle neend complete karte hain."],
+    ["🤣","Gym join karne ka plan 2027 mein bhi loading..."],
+    ["🎬","Entry hero wali, timing zero wali."],
+    ["📱","Online 24 hours, reply dene mein 24 business days."],
+    ["😴","Alarm se meri dushmani purani hai."],
+    ["🕺","Dance floor pe confidence, steps pe investigation."],
+    ["💸","Salary aane se pehle shopping list ready."],
+    ["🙃","Main mature ho gaya hoon... bas decisions abhi bhi cartoon hain."],
+    ["🍕","Diet Monday se. Monday ka year abhi decide nahi hua."],
+    ["🫡","Mummy ke saamne attitude ka airplane mode."],
+    ["😂","Bhai ka confidence: 100. Preparation: 0."],
+    ["🎮","Life ke missions pending, game ke missions complete."],
+    ["🤔","Crush ka message aaya: network problem ho gaya."],
+    ["😎","Style celebrity wala, budget local train wala."],
+    ["📚","Book kholi thi, neend ne takeover kar liya."],
+    ["🤦","Plan secret tha, sabko pehle se pata tha."],
+    ["🎉","Party ka invitation chahiye, contribution mat maangna."],
+    ["🤣","Main busy nahi hoon, bas productive dikh raha hoon."],
+    ["😏","Hero banne nikla tha, side character ban gaya."],
+    ["🧠","Overthinking ka CEO, action ka intern."],
+    ["📸","Photo 100, favourite ek bhi nahi."],
+    ["🚶","Destination clear nahi, confidence full."],
+    ["😂","Bhai ka logic sunke calculator bhi resign kar de."],
+    ["💬","Reply: hmm. Dimaag mein 50-page explanation."],
+    ["🎧","Earphones lagte hi duniya se resignation."],
+    ["🥲","New year, same old pending homework."],
+    ["🕶️","Cool banne gaya, awkwardness le aaya."],
+    ["🍔","Healthy lifestyle ka sabse bada enemy: food delivery."],
+    ["🤝","Dost ke plans mein main hamesha free labour."],
+    ["😴","Five minute nap ka season finale teen ghante baad."],
+    ["📅","Calendar badla, habits ne mana kar diya."],
+    ["🫠","Confidence se bola, Google se confirm kiya."],
+    ["🎤","Bathroom singer, public mein mute."],
+    ["😂","Mere plans aur reality ka kabhi reunion nahi hota."],
+    ["💻","Laptop khola padhne, tabs khule entertainment ke."],
+    ["😎","Main simple hoon, meri confusion premium hai."],
+    ["🎯","Target bada hai, focus chhutti pe hai."],
+    ["🤡","Advice sabko deta hoon, khud follow nahi karta."],
+    ["📲","Phone 100%, motivation 1%."],
+    ["🤣","Dost: tu badal gaya. Main: update install hua hai."],
+    ["🥳","New year ka hero, January ke baad zero."],
+    ["🧋","Chai ke bina system boot nahi hota."],
+    ["🙄","Meri planning dekhkar calendar bhi confuse hai."],
+    ["🎬","Drama free life chahiye, par main hi plot twist hoon."],
+    ["😅","Late aane ka talent inherited hai."],
+    ["🏆","Procrastination mein world record pending."],
+    ["😂","Bhai ka secret talent: last minute panic."]
+  ],
+
+  female: [
+    ["👑","New Year, new plans... aur shopping cart already full."],
+    ["😂","Group chat mein detective, real life mein innocent."],
+    ["💅","Mood royal, budget abhi bhi student edition."],
+    ["📱","Online status active, reply ka appointment pending."],
+    ["🤣","Ready hone ka time: bas 5 minute... season 2 hours."],
+    ["🎀","Plan simple tha, outfit selection complicated ho gaya."],
+    ["😎","Attitude premium, patience free trial."],
+    ["🛍️","Window shopping bolkar shopping bag le aayi."],
+    ["🤭","Secret rakhungi... pehle best friend ko bata doon."],
+    ["📸","One selfie? Camera roll: 247 photos."],
+    ["🥲","Alarm bajta hai, snooze button jeet jaata hai."],
+    ["😂","Main late nahi, entry dramatic hoti hai."],
+    ["💖","Cute smile, savage comeback ready."],
+    ["🧋","Chai ya coffee? Pehle mood check karo."],
+    ["🙃","Plan cancel hua, blanket ne invitation bheja."],
+    ["🎬","Main apni life ki director hoon, script abhi missing."],
+    ["🤣","Shopping list chhoti thi, bags bade ho gaye."],
+    ["👀","Kuch nahi dekh rahi... sab notice kar rahi hoon."],
+    ["✨","Glow up ka plan, sleep schedule ka downfall."],
+    ["🤦","Ek kaam karne gayi, paanch naye kaam le aayi."],
+    ["💬","Best friend ko update dena national duty hai."],
+    ["😏","Smile sweet, comeback extra spicy."],
+    ["📚","Padhne baithi thi, stationery organize karne lagi."],
+    ["🎉","Party ka mood hai, ghar se permission pending."],
+    ["😂","Meri to-do list mujhse zyada ambitious hai."],
+    ["🫠","Decision lene mein itna time, season change ho gaya."],
+    ["👑","Queen energy, Monday morning battery."],
+    ["🤭","Main chup thi, iska matlab notice nahi kiya aisa nahi."],
+    ["📱","Phone haath mein, kaam yaad aate hi airplane mode."],
+    ["🤣","Group photo mein sab perfect, meri aankhein band."],
+    ["💅","No drama please, unless it's my favourite show."],
+    ["🍫","Bad mood ka emergency department: chocolate."],
+    ["😴","Beauty sleep ka appointment kabhi cancel nahi hota."],
+    ["🎀","Simple plan ko aesthetic project bana diya."],
+    ["😂","Mere screenshots ki apni secret library hai."],
+    ["🛍️","Sale dekhi aur self-control ne goodbye bol diya."],
+    ["🙄","Main overthink nahi karti, bas possibilities ka research."],
+    ["✨","New year goals likhe, ab unhe padhna bhi hai."],
+    ["🤝","Bestie ke saath gossip ka time kabhi waste nahi."],
+    ["📸","Photo achhi aayi? Ab caption ki tension."],
+    ["🥳","Mood: celebration. Energy: loading."],
+    ["😅","Ek minute mein ready hone ka promise legendary hai."],
+    ["💖","Soft heart, strong opinions."],
+    ["😂","Meri memory selective hai, especially chores ke liye."],
+    ["🎧","Music on, duniya temporarily unavailable."],
+    ["🤭","Mujhe sab pata hai, bas main bolti nahi."],
+    ["🌸","Cute plans, chaotic execution."],
+    ["🤣","Calendar full, productivity still missing."],
+    ["👑","Queen ka rule: pehle snacks, phir decisions."]
+  ],
+
+  everyone: [
+    ["🎉","New Year, same Wi-Fi password."],
+    ["😂","2027 aa gaya, motivation abhi raste mein hai."],
+    ["😴","New year resolution: jaldi sona. Raat ke 2 baje hello!"],
+    ["📱","Phone storage full, memories unlimited."],
+    ["🤣","Kal se pakka... ye line generations se chal rahi hai."],
+    ["🍕","Diet ka naam sunte hi pizza online ho gaya."],
+    ["🤡","Expectation: superstar. Reality: buffering."],
+    ["🎬","Life ek movie hai, budget comedy ka hai."],
+    ["🥳","Celebration ka plan, wallet ka silent mode."],
+    ["🙃","Monday aaya aur weekend ki yaad aa gayi."],
+    ["📚","Books open, brain offline."],
+    ["💸","Paisa aaya, bills ne welcome party di."],
+    ["😂","Sab kuch control mein hai... bas kuch bhi nahi."],
+    ["🎧","Music samajhta hai, humans abhi research mein hain."],
+    ["🫠","Itna socha ki opportunity khud chali gayi."],
+    ["📸","Memory banane gaye, pehle 50 photos li."],
+    ["🤝","Dost wahi jo last samosa share kare."],
+    ["😎","Confidence high, battery low."],
+    ["🎯","Goals set, distractions subscribed."],
+    ["🤣","Online class ho ya meeting, attention vacation pe."],
+    ["🍫","Problems temporary, snacks important."],
+    ["🤔","Google sab jaanta hai, bas meri life nahi."],
+    ["🕺","Dance steps random, confidence professional."],
+    ["📅","Year naya, pending kaam purane."],
+    ["😂","Hum sab busy hain, par kis kaam mein?"],
+    ["🌧️","Weather badla, mood ne bhi leave le li."],
+    ["🥲","Phone gira nahi, dil zaroor gir gaya."],
+    ["🎮","Game mein winner, real life mein beginner."],
+    ["🧋","Ek cup chai aur sab problems postpone."],
+    ["🤦","Simple question tha, answer documentary ban gaya."],
+    ["✨","Dreams 4K, effort currently 144p."],
+    ["😅","Alarm set karna easy, uthna premium feature."],
+    ["📲","Notifications 99+, patience 0."],
+    ["😂","Plan A fail, Plan B bhi chai pe hai."],
+    ["🎉","Party khatam, photos ka discussion shuru."],
+    ["🤭","Kuch nahi hua, bas imagination HD thi."],
+    ["🧠","Brain ne update maanga, network unavailable."],
+    ["🍟","Fries share karna friendship ka final exam."],
+    ["😎","Style alag, confusion common."],
+    ["🥳","2027 ka welcome, 2026 ke screenshots ke saath."],
+    ["🙄","Time flies, homework waits."],
+    ["🤣","Sabko advice free, khud ke liye premium."],
+    ["📚","Exam paas aate hi pen ki importance samajh aati hai."],
+    ["💤","Power nap ka koi fixed ending nahi."],
+    ["🎬","Plot twist: Monday phir aa gaya."],
+    ["😂","Life loading... please don't refresh."],
+    ["💖","Good vibes only, bad network excluded."],
+    ["🏆","Aaj ka achievement: bed se uthna."],
+    ["🎊","Naya saal, nayi kahani, wahi funny hum."]
+  ]
+};
+
+// ==================================
+// 9. MEME GENERATOR
+// ==================================
+
+const memeZone = document.getElementById("memeZone");
+const memeEmoji = document.getElementById("memeEmoji");
+const memeCaption = document.getElementById("memeCaption");
+const memeCount = document.getElementById("memeCount");
+
+let activeCategory = "";
+let shownMemes = [];
+let currentMeme = null;
+
+function showNextMeme() {
+  const collection = memeData[activeCategory];
+
+  if (!collection) return;
+
+  if (shownMemes.length >= collection.length) {
+    shownMemes = [];
+  }
+
+  let available = collection
+    .map((meme, index) => index)
+    .filter(index => !shownMemes.includes(index));
+
+  const randomIndex =
+    available[Math.floor(Math.random() * available.length)];
+
+  shownMemes.push(randomIndex);
+  currentMeme = collection[randomIndex];
+
+  memeEmoji.textContent = currentMeme[0];
+  memeCaption.textContent = currentMeme[1];
+
+  memeCount.textContent =
+    "Meme " + shownMemes.length + " of " + collection.length;
+}
+
+document.querySelectorAll("[data-category]")
+.forEach(button => {
+  button.addEventListener("click", function() {
+    activeCategory = this.dataset.category;
+    shownMemes = [];
+
+    document.querySelectorAll("[data-category]")
+      .forEach(item => item.classList.remove("active"));
+
+    this.classList.add("active");
+    showNextMeme();
+  });
+});
+
+document.getElementById("nextMemeBtn")
+.addEventListener("click", showNextMeme);
+
+// Show the meme zone after greeting is ready.
+memeZone.style.display = "none";
+
+// ==================================
+// 10. SHARE MEME AS AN IMAGE
+// ==================================
+
+document.getElementById("shareMemeBtn")
+.addEventListener("click", async function() {
+  if (!currentMeme) {
+    memeCount.textContent = "Choose a category first!";
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1080;
+
+  const context = canvas.getContext("2d");
+
+  const gradient = context.createLinearGradient(0, 0, 1080, 1080);
+  gradient.addColorStop(0, "#30220d");
+  gradient.addColorStop(1, "#080808");
+
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 1080, 1080);
+
+  context.strokeStyle = "#d9b45b";
+  context.lineWidth = 12;
+  context.strokeRect(30, 30, 1020, 1020);
+
+  context.textAlign = "center";
+  context.fillStyle = "#e8c66d";
+  context.font = "bold 55px Georgia";
+  context.fillText("DESI ROAST MEME 2027", 540, 150);
+
+  context.font = "160px Arial";
+  context.fillText(currentMeme[0], 540, 430);
+
+  context.fillStyle = "#ffe6a0";
+  context.font = "bold 58px Arial";
+
+  const words = currentMeme[1].split(" ");
+  const lines = [];
+  let line = "";
+
+  words.forEach(word => {
+    const test = line ? line + " " + word : word;
+
+    if (context.measureText(test).width > 900) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  });
+
+  if (line) lines.push(line);
+
+  lines.forEach((text, index) => {
+    context.fillText(text, 540, 570 + index * 85);
+  });
+
+  context.fillStyle = "#d9b45b";
+  context.font = "35px Georgia";
+  context.fillText("NewYear Wishes 2027", 540, 950);
+
+  canvas.toBlob(async function(blob) {
+    if (!blob) {
+      memeCount.textContent = "Image creation failed. Try again.";
+      return;
+    }
+
+    const file = new File([blob], "desi-roast-meme-2027.png", {
+      type: "image/png"
+    });
+
+    try {
+      if (navigator.share && navigator.canShare &&
+          navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "Desi Roast Meme 2027"
+        });
+      } else {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "desi-roast-meme-2027.png";
+        link.click();
+        URL.revokeObjectURL(link.href);
+        memeCount.textContent = "Meme image saved!";
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        memeCount.textContent = "Sharing unavailable. Please try again.";
+      }
+    }
+  }, "image/png");
+});
+
 
 // ==================================
 // 8. SERVICE WORKER
